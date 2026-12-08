@@ -21,16 +21,16 @@
       "id": "F02",
       "name": "Eventos do organizador",
       "wave": "W2",
-      "status": "in_progress",
+      "status": "done",
       "dir": "context/intent/features/F02-eventos-organizador",
-      "latestEvaluation": null
+      "latestEvaluation": "context/intent/features/F02-eventos-organizador/evaluations/2026-12-08_732a7fb.md"
     },
     {
       "id": "F03",
       "name": "Vitrine e compra",
       "wave": "W3",
-      "status": "pending",
-      "dir": null,
+      "status": "in_progress",
+      "dir": "context/intent/features/F03-vitrine-compra",
       "latestEvaluation": null
     },
     {
