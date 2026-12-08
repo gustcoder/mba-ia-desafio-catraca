@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.errors import install_error_handlers
-from app.api.routers import auth, health
+from app.api.routers import auth, health, organizer_events, public_events
 
 
 def create_app() -> FastAPI:
@@ -9,6 +9,8 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     app.include_router(health.router)
     app.include_router(auth.router)
+    app.include_router(organizer_events.router)
+    app.include_router(public_events.router)
     return app
 
 

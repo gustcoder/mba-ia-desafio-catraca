@@ -1,10 +1,21 @@
-from pydantic import BaseModel, Field
+from typing import Annotated
+
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic.alias_generators import to_camel
 
 from app.api.validators import Email
 
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+Venue = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 
+
+class CamelModel(BaseModel):
+    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
+
+
+# --- contas ----------------------------------------------------------------------------------
 class SignupIn(BaseModel):
-    name: str = Field(min_length=1, max_length=120)
+    name: Name
     email: Email
     password: str = Field(min_length=6, max_length=128)
 
@@ -19,3 +30,41 @@ class UserOut(BaseModel):
     name: str
     email: str
     role: str
+
+
+# --- eventos ---------------------------------------------------------------------------------
+class EventCreateIn(CamelModel):
+    name: Name
+    starts_at: AwareDatetime
+    venue: Venue
+    capacity: int = Field(ge=1)
+    price_cents: int = Field(gt=0)
+
+
+class EventUpdateIn(CamelModel):
+    name: Name | None = None
+    starts_at: AwareDatetime | None = None
+    venue: Venue | None = None
+    capacity: int | None = Field(default=None, ge=1)
+    price_cents: int | None = Field(default=None, gt=0)
+
+
+class OrganizerEventOut(CamelModel):
+    id: str
+    name: str
+    starts_at: str
+    venue: str
+    capacity: int
+    price_cents: int
+    status: str
+    occupied_seats: int
+    available_seats: int
+
+
+class PublicEventOut(CamelModel):
+    id: str
+    name: str
+    starts_at: str
+    venue: str
+    price_cents: int
+    available_seats: int
