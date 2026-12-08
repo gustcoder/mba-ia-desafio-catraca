@@ -13,16 +13,16 @@
       "id": "F01",
       "name": "Fundação, harness e contas",
       "wave": "W1",
-      "status": "failing",
+      "status": "done",
       "dir": "context/intent/features/F01-fundacao-harness-contas",
-      "latestEvaluation": "context/intent/features/F01-fundacao-harness-contas/evaluations/2026-12-08_cdcabc9.md"
+      "latestEvaluation": "context/intent/features/F01-fundacao-harness-contas/evaluations/2026-12-08_62cc1dd.md"
     },
     {
       "id": "F02",
       "name": "Eventos do organizador",
       "wave": "W2",
-      "status": "pending",
-      "dir": null,
+      "status": "in_progress",
+      "dir": "context/intent/features/F02-eventos-organizador",
       "latestEvaluation": null
     },
     {
