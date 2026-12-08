@@ -6,6 +6,7 @@
 
 - Linux ou macOS (ou WSL2) com Docker (Compose v2), Git, Node.js LTS e `curl`.
 - Porta `8080` livre.
+- Sem dados de execuções anteriores: o nome do projeto compose é fixo (`catraca`), então rode `npm run reset` antes de I01 se já houver um volume `catraca_db-data` na máquina.
 - Nenhum outro passo além dos comandos abaixo.
 - Variáveis usadas nos itens: `WEB=http://localhost:8080`.
 

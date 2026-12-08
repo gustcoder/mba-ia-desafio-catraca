@@ -27,6 +27,18 @@ def test_signup_duplicate_email(client: TestClient) -> None:
     assert (r.status_code, r.json()) == (409, {"error": "email_taken"})
 
 
+def test_signup_with_seed_email_is_duplicate(client: TestClient) -> None:
+    body = {"name": "X", "email": "org.a@catraca.test", "password": "segredo1"}
+    r = client.post("/api/auth/signup", json=body)
+    assert (r.status_code, r.json()) == (409, {"error": "email_taken"})
+
+
+def test_signup_accepts_reserved_test_domain(client: TestClient) -> None:
+    body = {"name": "X", "email": "nova@catraca.test", "password": "segredo1"}
+    r = client.post("/api/auth/signup", json=body)
+    assert r.status_code == 201
+
+
 def test_signup_invalid_payloads(client: TestClient) -> None:
     for body in [
         {"name": "Ana", "email": "nao-e-email", "password": "segredo1"},
