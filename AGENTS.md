@@ -9,6 +9,7 @@ Catraca: venda de ingressos para eventos pequenos. Monorepo com API FastAPI (`ba
 | Subir tudo | `npm run up` | build + migrações + seed; espera os healthchecks |
 | Derrubar | `npm run down` | encerra todos os containers; mantém o volume do banco |
 | Gates | `npm run gates` | ruff + pytest (Postgres efêmero) + vue-tsc + vitest, em containers isolados (`catraca-gates`) |
+| Testes de interface (e2e) | `npm run e2e` | Playwright em container contra a stack de pé; `npm run e2e -- f02` filtra; screenshots em `e2e/artifacts/` |
 | Zerar banco | `npm run reset` | `down` + apaga o volume |
 | Logs | `npm run logs` | |
 

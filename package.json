@@ -7,6 +7,7 @@
     "down": "bash scripts/down.sh",
     "gates": "bash scripts/gates.sh",
     "reset": "bash scripts/reset.sh",
-    "logs": "docker compose logs -f --tail=100"
+    "logs": "docker compose logs -f --tail=100",
+    "e2e": "bash scripts/e2e.sh"
   }
 }
