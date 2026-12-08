@@ -1,0 +1,12 @@
+{
+  "name": "catraca",
+  "private": true,
+  "description": "Catraca: venda de ingressos para eventos pequenos (MVP).",
+  "scripts": {
+    "up": "bash scripts/up.sh",
+    "down": "bash scripts/down.sh",
+    "gates": "bash scripts/gates.sh",
+    "reset": "bash scripts/reset.sh",
+    "logs": "docker compose logs -f --tail=100"
+  }
+}
