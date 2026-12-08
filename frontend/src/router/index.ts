@@ -19,6 +19,18 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/OrganizerHomeView.vue'),
     meta: { role: 'organizer' },
   },
+  {
+    path: '/organizador/eventos/novo',
+    name: 'organizer-event-new',
+    component: () => import('@/views/OrganizerEventNewView.vue'),
+    meta: { role: 'organizer' },
+  },
+  {
+    path: '/organizador/eventos/:id',
+    name: 'organizer-event',
+    component: () => import('@/views/OrganizerEventManageView.vue'),
+    meta: { role: 'organizer' },
+  },
   { path: '/acesso-restrito', name: 'forbidden', component: () => import('@/views/ForbiddenView.vue') },
   { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('@/views/NotFoundView.vue') },
 ]
