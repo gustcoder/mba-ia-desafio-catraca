@@ -1,0 +1,69 @@
+{
+  "project": "catraca",
+  "prd": "context/intent/prd.md",
+  "statusLegend": {
+    "pending": "não iniciada",
+    "in_progress": "em implementação",
+    "in_evaluation": "aguardando avaliação",
+    "failing": "último relatório reprovou algum item",
+    "done": "último relatório aprovou todos os itens"
+  },
+  "features": [
+    {
+      "id": "F01",
+      "name": "Fundação, harness e contas",
+      "wave": "W1",
+      "status": "failing",
+      "dir": "context/intent/features/F01-fundacao-harness-contas",
+      "latestEvaluation": "context/intent/features/F01-fundacao-harness-contas/evaluations/2026-12-08_cdcabc9.md"
+    },
+    {
+      "id": "F02",
+      "name": "Eventos do organizador",
+      "wave": "W2",
+      "status": "pending",
+      "dir": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F03",
+      "name": "Vitrine e compra",
+      "wave": "W3",
+      "status": "pending",
+      "dir": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F04",
+      "name": "Gateway simulado e worker",
+      "wave": "W4",
+      "status": "pending",
+      "dir": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F05",
+      "name": "API de parceiros",
+      "wave": "W4",
+      "status": "pending",
+      "dir": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F06",
+      "name": "Cancelamento",
+      "wave": "W5",
+      "status": "pending",
+      "dir": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F07",
+      "name": "Operação do evento (check-in e painel)",
+      "wave": "W6",
+      "status": "pending",
+      "dir": null,
+      "latestEvaluation": null
+    }
+  ]
+}
