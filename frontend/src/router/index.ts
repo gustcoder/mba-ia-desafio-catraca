@@ -11,6 +11,13 @@ declare module 'vue-router' {
 
 export const routes: RouteRecordRaw[] = [
   { path: '/', name: 'storefront', component: () => import('@/views/StorefrontView.vue') },
+  { path: '/eventos/:id', name: 'event', component: () => import('@/views/EventDetailView.vue') },
+  {
+    path: '/meus-ingressos',
+    name: 'my-tickets',
+    component: () => import('@/views/MyTicketsView.vue'),
+    meta: { role: 'participant' },
+  },
   { path: '/entrar', name: 'login', component: () => import('@/views/LoginView.vue') },
   { path: '/cadastro', name: 'signup', component: () => import('@/views/SignupView.vue') },
   {
