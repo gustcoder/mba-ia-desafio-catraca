@@ -81,6 +81,11 @@ class PurchaseOut(CamelModel):
     status: str
 
 
+class HistoryEntryOut(CamelModel):
+    type: str
+    at: str | None
+
+
 class MyTicketOut(CamelModel):
     ticket_id: str
     code: str
@@ -90,6 +95,8 @@ class MyTicketOut(CamelModel):
     event_name: str
     starts_at: str
     price_cents: int
+    card_last4: str | None
+    history: list[HistoryEntryOut]
 
 
 # --- API de parceiros (contrato fixo) --------------------------------------------------------
