@@ -118,9 +118,6 @@ Além dos scripts automatizados, fiz o processo de logar como Organizador/Partic
 P.S. Qualquer semelhança no design é mera coincidência 😄
 
 <img width="1906" height="546" alt="image" src="https://github.com/user-attachments/assets/e341cd62-0460-4caa-8f6d-84e90523c47e" />
-
 <img width="1899" height="978" alt="image" src="https://github.com/user-attachments/assets/4f63bdee-0243-4c40-ae90-4da2dc4b271d" />
 <img width="1903" height="464" alt="image" src="https://github.com/user-attachments/assets/b740966a-8a75-4057-ae62-e35471041cf9" />
 <img width="1900" height="579" alt="image" src="https://github.com/user-attachments/assets/668c566f-49b8-4415-94fc-b2a4b750bb1f" />
-
-
