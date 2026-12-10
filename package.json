@@ -8,6 +8,7 @@
     "gates": "bash scripts/gates.sh",
     "reset": "bash scripts/reset.sh",
     "logs": "docker compose logs -f --tail=100",
-    "e2e": "bash scripts/e2e.sh"
+    "e2e": "bash scripts/e2e.sh",
+    "burst": "bash scripts/burst.sh"
   }
 }
