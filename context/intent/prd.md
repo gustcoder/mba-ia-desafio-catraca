@@ -106,6 +106,7 @@ Pontos que as regras não fixam e foram definidos para o MVP:
 | F05 | API de parceiros | R02, R05, R06, R07, R09 |
 | F06 | Cancelamento | R05, R10, R11 |
 | F07 | Operação do evento (check-in e painel) | R03, R10, R12, R13 |
+| F08 | Histórico da compra em "Meus ingressos" (pós-entrega) | R06, R08, R09, R10, R11 |
 
 ### Provides / Consumes
 
@@ -118,6 +119,7 @@ Pontos que as regras não fixam e foram definidos para o MVP:
 | **F05** | `GET /api/partner/events`, `POST /api/partner/events/{id}/purchases`, `GET /api/partner/tickets/{id}`; autenticação por `X-Api-Key`; mapeamento de erros na ordem do contrato | F02 (eventos à venda, vagas disponíveis), F03 (`PurchaseService`, ingressos) |
 | **F06** | Cancelamento de evento publicado (irreversível, imediato); transição em massa `confirmed → refunded` e `pending → cancelled`; bloqueio de edição/republicação; vagas disponíveis = 0 | F02 (página de gestão, status do evento), F03 (ingressos), F04 (transição condicional que ignora resposta tardia), F05 (API reflete o cancelamento) |
 | **F07** | Check-in por código na página de gestão (mensagens de R10, nessa ordem); painel do evento (R12) | F02 (página de gestão, isolamento por dono), F03 (código, preço da compra), F04 (status confirmado), F05 (compras via API), F06 (evento cancelado, estornados) |
+| **F08** | Histórico da compra em "Meus ingressos" (`cardLast4` e `history` em `GET /api/me/tickets`; botão **Detalhes**) | F03 ("Meus ingressos", ingresso e cobrança), F04 (estado da cobrança), F06 (cancelamento), F07 (check-in) |
 
 ### Grafo de dependências
 
@@ -137,6 +139,10 @@ graph LR
   F04 --> F07
   F05 --> F07
   F06 --> F07
+  F03 --> F08
+  F04 --> F08
+  F06 --> F08
+  F07 --> F08
 ```
 
 A seta vai do **provedor** ao **consumidor**. Cada aresta tem um ID, citado pelos critérios cross-feature da seção 6.
@@ -158,6 +164,10 @@ A seta vai do **provedor** ao **consumidor**. Cada aresta tem um ID, citado pelo
 | D13 | F04 → F07 | status confirmado |
 | D14 | F05 → F07 | compras via API |
 | D15 | F06 → F07 | evento cancelado e estornados |
+| D16 | F04 → F08 | estado da cobrança (agendada, aplicada, ignorada) |
+| D17 | F06 → F08 | cancelamento do evento (estorno ou cancelamento sem cobrança) |
+| D18 | F03 → F08 | "Meus ingressos" (`GET /api/me/tickets`), ingresso e cobrança |
+| D19 | F07 → F08 | check-in do ingresso |
 
 ### Waves
 
@@ -169,6 +179,7 @@ A seta vai do **provedor** ao **consumidor**. Cada aresta tem um ID, citado pelo
 | **W4** | **F04 ‖ F05** | **em paralelo**, uma branch/worktree por feature, integradas por PR |
 | W5 | F06 | sequencial, direto na `main` |
 | W6 | F07 | sequencial, direto na `main` |
+| W7 | F08 | pós-entrega, pedido depois da W6; branch própria integrada por PR |
 
 F04 e F05 só dependem de F01–F03 e não dependem uma da outra, por isso podem ser feitas em paralelo.
 
@@ -307,9 +318,11 @@ F04 e F05 só dependem de F01–F03 e não dependem uma da outra, por isso podem
 | X-D12b | F03 → F07 | Receita do painel = soma dos preços vigentes em cada compra confirmada (ex.: 2 × R$ 100,00 + 1 × R$ 150,00 = R$ 350,00). | R03, R12 |
 | X-D13 | F04 → F07 | Ingresso ainda `pending` (cartão lento) resulta em `Ingresso não confirmado`; o painel o conta em Pendentes e, após a aprovação, em Confirmados. | R10, R12 |
 | X-D14 | F05 → F07 | Compras pela API aparecem no painel e seus códigos funcionam no check-in como os da vitrine. | R10, R12 |
+| X-D15 | F06 → F07 | Em evento cancelado, um código antes confirmado resulta em `Evento cancelado`; o painel mostra Confirmados 0, Pendentes 0, Vagas 0, Receita R$ 0,00 e Estornados = número de estornos. | R10, R11, R12 |
 | X-D16 | F04 → F08 | O histórico reflete o estado da cobrança: aprovado/recusado só depois de aplicado; `ignored` vira "resposta desconsiderada". | R06, R08, R11 |
 | X-D17 | F06 → F08 | Cancelar o evento acrescenta ao histórico o estorno (confirmados) ou o cancelamento sem cobrança (pendentes), com o horário do cancelamento. | R11 |
-| X-D15 | F06 → F07 | Em evento cancelado, um código antes confirmado resulta em `Evento cancelado`; o painel mostra Confirmados 0, Pendentes 0, Vagas 0, Receita R$ 0,00 e Estornados = número de estornos. | R10, R11, R12 |
+| X-D18 | F03 → F08 | "Meus ingressos" continua com os mesmos campos (evento, status, código, valor) e ganha o histórico de cada compra da conta, sem mostrar compras de outra conta. | R09 |
+| X-D19 | F07 → F08 | O check-in feito na porta aparece no histórico do ingresso como "Entrada registrada no evento". | R10 |
 
 ### Rastreabilidade das regras
 
@@ -320,12 +333,12 @@ F04 e F05 só dependem de F01–F03 e não dependem uma da outra, por isso podem
 | R03 | F02-C06, F03-C07, F07-C07, X-D03b, X-D03c, X-D12b |
 | R04 | F02-C07 |
 | R05 | F02-C06, F03-C01, F03-C04, F04-C03, F04-C04, F05-C02, F06-C04, X-D03a, X-D03b, X-D05, X-D06 |
-| R06 | F03-C02, F03-C03, F03-C04, F04-C04, F05-C03, F05-C04, X-D04 |
+| R06 | F03-C02, F03-C03, F03-C04, F04-C04, F05-C03, F05-C04, X-D04, F08-C03 |
 | R07 | F03-C05, F03-C06, F05-C06, F05-C07, X-D06 |
-| R08 | F04-C01 … F04-C06, X-D04 |
-| R09 | F03-C02, F03-C08, F05-C03, F05-C08, X-D02, X-D04, X-D12a |
-| R10 | F07-C01 … F07-C05, X-D12a, X-D13, X-D14, X-D15 |
-| R11 | F06-C01, F06-C02, F06-C03, F06-C05, X-D07, X-D08, X-D09, X-D10, X-D15 |
+| R08 | F04-C01 … F04-C06, X-D04, F08-C02, F08-C03, X-D16 |
+| R09 | F03-C02, F03-C08, F05-C03, F05-C08, X-D02, X-D04, X-D12a, F08-C01, F08-C06, X-D18 |
+| R10 | F07-C01 … F07-C05, X-D12a, X-D13, X-D14, X-D15, F08-C05, X-D19 |
+| R11 | F06-C01, F06-C02, F06-C03, F06-C05, X-D07, X-D08, X-D09, X-D10, X-D15, F08-C04, X-D16, X-D17 |
 | R12 | F07-C06, F07-C07, X-D12b, X-D13, X-D14, X-D15 |
 | R13 | F01-C07, F02-C08, F02-C09, F07-C08, X-D01, X-D11 |
 

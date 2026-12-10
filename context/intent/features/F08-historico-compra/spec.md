@@ -1,7 +1,7 @@
 # F08 — Histórico da compra em "Meus ingressos" · Spec
 
-> PRD: [`../../prd.md`](../../prd.md) · Critérios: F08-C01 … F08-C06, X-D16, X-D17
-> Consome: F03 (ingresso e cobrança), F04 (D16: estado da cobrança), F06 (D17: cancelamento), F07 (check-in)
+> PRD: [`../../prd.md`](../../prd.md) · Critérios: F08-C01 … F08-C06, X-D16 … X-D19
+> Consome: F03 (D18: ingresso e cobrança), F04 (D16: estado da cobrança), F06 (D17: cancelamento), F07 (D19: check-in)
 > Origem: pedido do Gustavo em 2026-12-10, depois da entrega das F01–F07. Implementada fora das waves, em branch própria com PR.
 
 ## Objetivo

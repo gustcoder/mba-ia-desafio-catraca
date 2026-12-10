@@ -40,7 +40,6 @@
       "status": "done",
       "dir": "context/intent/features/F04-gateway-worker",
       "latestEvaluation": "context/intent/features/F04-gateway-worker/evaluations/2026-12-10_1bbe863.md",
-      "branch": "feat/F04-gateway-worker",
       "pr": "https://github.com/gustcoder/mba-ia-desafio-catraca/pull/1"
     },
     {
@@ -50,7 +49,6 @@
       "status": "done",
       "dir": "context/intent/features/F05-api-parceiros",
       "latestEvaluation": "context/intent/features/F05-api-parceiros/evaluations/2026-12-10_dfe32d7.md",
-      "branch": "feat/F05-api-parceiros",
       "pr": "https://github.com/gustcoder/mba-ia-desafio-catraca/pull/2"
     },
     {
@@ -72,11 +70,11 @@
     {
       "id": "F08",
       "name": "Histórico da compra em Meus ingressos",
-      "wave": "pós-entrega",
+      "wave": "W7",
       "status": "done",
       "dir": "context/intent/features/F08-historico-compra",
-      "branch": "feat/F08-historico-compra",
-      "latestEvaluation": "context/intent/features/F08-historico-compra/evaluations/2026-12-10_46d5126.md"
+      "latestEvaluation": "context/intent/features/F08-historico-compra/evaluations/2026-12-10_46d5126.md",
+      "pr": "https://github.com/gustcoder/mba-ia-desafio-catraca/pull/3"
     }
   ]
 }
