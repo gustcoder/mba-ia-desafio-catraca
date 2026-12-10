@@ -1,6 +1,8 @@
 from sqlalchemy.orm import Session
 
+from app.models.ticket import CHANNEL_PARTNER
 from app.services.event_service import EventService, EventView
+from app.services.purchase_service import PurchaseResult, PurchaseService
 
 
 class PartnerService:
@@ -11,3 +13,9 @@ class PartnerService:
 
     def list_events(self) -> list[EventView]:
         return EventService(self.db).list_on_sale()
+
+    def purchase(self, event_id: str, buyer_email: str, card_number: str) -> PurchaseResult:
+        # Compra de parceiro não é vinculada a conta (user_id nulo).
+        return PurchaseService(self.db).purchase(
+            event_id, buyer_email=buyer_email, card_number=card_number, channel=CHANNEL_PARTNER, user_id=None
+        )

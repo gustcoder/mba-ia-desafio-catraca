@@ -99,3 +99,8 @@ class PartnerEventOut(CamelModel):
     starts_at: str
     price_cents: int
     available_seats: int
+
+
+class PartnerPurchaseIn(CamelModel):
+    buyer_email: Email
+    card_number: str  # formato (16 dígitos) validado no PurchaseService
