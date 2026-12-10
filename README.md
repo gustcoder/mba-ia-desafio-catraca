@@ -83,6 +83,7 @@ Cartões de teste do gateway simulado (16 dígitos, vale o final):
 | F05 API de parceiros | [`F05-api-parceiros`](context/intent/features/F05-api-parceiros) |
 | F06 Cancelamento | [`F06-cancelamento`](context/intent/features/F06-cancelamento) |
 | F07 Check-in e painel | [`F07-operacao-evento`](context/intent/features/F07-operacao-evento) |
+| F08 Histórico da compra em "Meus ingressos" (pós-entrega, [PR #3](https://github.com/gustcoder/mba-ia-desafio-catraca/pull/3)) | [`F08-historico-compra`](context/intent/features/F08-historico-compra) |
 
 **Wave paralela (W4: F04 ‖ F05)**, implementada em branches separadas ao mesmo tempo:
 

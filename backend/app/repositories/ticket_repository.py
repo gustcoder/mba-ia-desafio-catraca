@@ -4,6 +4,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.clock import utcnow
+from app.models.charge import Charge
 from app.models.event import Event
 from app.models.ticket import TICKET_CONFIRMED, TICKET_PENDING, TICKET_REFUNDED, Ticket
 from app.repositories.charge_repository import ChargeRepository
@@ -36,14 +37,15 @@ class TicketRepository:
     def get_by_code(self, code: str) -> Ticket | None:
         return self.db.scalar(select(Ticket).where(Ticket.code == code))
 
-    def list_by_user_with_event(self, user_id: str) -> list[tuple[Ticket, Event]]:
+    def list_by_user_with_event(self, user_id: str) -> list[tuple[Ticket, Event, Charge | None]]:
         rows = self.db.execute(
-            select(Ticket, Event)
+            select(Ticket, Event, Charge)
             .join(Event, Event.id == Ticket.event_id)
+            .outerjoin(Charge, Charge.ticket_id == Ticket.id)
             .where(Ticket.user_id == user_id)
             .order_by(Ticket.created_at.desc())
         ).all()
-        return [(t, e) for t, e in rows]
+        return [(t, e, c) for t, e, c in rows]
 
     def transition_if_pending(self, ticket_id: str, status: str) -> bool:
         """Resposta do gateway: só muda o ingresso se ele ainda estiver pendente (ADR-0003, R11)."""
