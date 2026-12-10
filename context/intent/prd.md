@@ -269,6 +269,19 @@ F04 e F05 só dependem de F01–F03 e não dependem uma da outra, por isso podem
 | F07-C07 | A receita soma só ingressos `confirmed`, cada um pelo preço da própria compra; estornados não entram. | R03, R12 |
 | F07-C08 | Check-in e painel de evento de outro organizador não estão acessíveis (`404`, sem dados). | R13 |
 
+### F08 — Histórico da compra em "Meus ingressos" (pós-entrega)
+
+> Pedido depois da entrega das F01–F07; implementada em branch própria, com PR. Spec em `features/F08-historico-compra/`.
+
+| ID | Critério | Regras |
+|---|---|---|
+| F08-C01 | Cada ingresso de "Meus ingressos" tem **Detalhes** com o histórico da compra em ordem cronológica, horários em `America/Sao_Paulo`. | R09 |
+| F08-C02 | Compra recusada mostra o final do cartão e que o pagamento foi recusado pela operadora, sem cobrança. | R08 |
+| F08-C03 | Enquanto o gateway não respondeu, o histórico mostra só a espera, sem antecipar o resultado já agendado. | R06, R08 |
+| F08-C04 | Cancelamento do evento aparece como estorno (confirmado) ou cancelamento sem cobrança (pendente); resposta tardia desconsiderada também aparece. | R11 |
+| F08-C05 | O check-in aparece no histórico. | R10 |
+| F08-C06 | Só o próprio participante vê o histórico; o número completo do cartão nunca é exposto; o contrato da API de parceiros não muda. | R09 |
+
 ---
 
 ## 6. Critérios cross-feature
@@ -294,6 +307,8 @@ F04 e F05 só dependem de F01–F03 e não dependem uma da outra, por isso podem
 | X-D12b | F03 → F07 | Receita do painel = soma dos preços vigentes em cada compra confirmada (ex.: 2 × R$ 100,00 + 1 × R$ 150,00 = R$ 350,00). | R03, R12 |
 | X-D13 | F04 → F07 | Ingresso ainda `pending` (cartão lento) resulta em `Ingresso não confirmado`; o painel o conta em Pendentes e, após a aprovação, em Confirmados. | R10, R12 |
 | X-D14 | F05 → F07 | Compras pela API aparecem no painel e seus códigos funcionam no check-in como os da vitrine. | R10, R12 |
+| X-D16 | F04 → F08 | O histórico reflete o estado da cobrança: aprovado/recusado só depois de aplicado; `ignored` vira "resposta desconsiderada". | R06, R08, R11 |
+| X-D17 | F06 → F08 | Cancelar o evento acrescenta ao histórico o estorno (confirmados) ou o cancelamento sem cobrança (pendentes), com o horário do cancelamento. | R11 |
 | X-D15 | F06 → F07 | Em evento cancelado, um código antes confirmado resulta em `Evento cancelado`; o painel mostra Confirmados 0, Pendentes 0, Vagas 0, Receita R$ 0,00 e Estornados = número de estornos. | R10, R11, R12 |
 
 ### Rastreabilidade das regras

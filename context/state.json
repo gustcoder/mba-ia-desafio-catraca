@@ -68,6 +68,14 @@
       "status": "done",
       "dir": "context/intent/features/F07-operacao-evento",
       "latestEvaluation": "context/intent/features/F07-operacao-evento/evaluations/2026-12-10_8f8f541.md"
+    },
+    {
+      "id": "F08",
+      "name": "Histórico da compra em Meus ingressos",
+      "wave": "pós-entrega",
+      "status": "in_progress",
+      "dir": "context/intent/features/F08-historico-compra",
+      "branch": "feat/F08-historico-compra"
     }
   ]
 }
