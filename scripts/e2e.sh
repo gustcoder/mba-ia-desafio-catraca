@@ -14,8 +14,10 @@ fi
 
 NETWORK=$(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}' "$(docker compose ps -q web)")
 mkdir -p e2e/artifacts
+# Uma imagem por projeto compose: cópias em paralelo (worktrees) não trocam os testes entre si.
+IMAGE="catraca-e2e-${COMPOSE_PROJECT_NAME:-catraca}"
 
-if ! docker build --progress=plain -t catraca-e2e ./e2e >e2e/artifacts/build.log 2>&1; then
+if ! docker build --progress=plain -t "$IMAGE" ./e2e >e2e/artifacts/build.log 2>&1; then
   tail -30 e2e/artifacts/build.log >&2
   exit 1
 fi
@@ -25,4 +27,4 @@ docker run --rm \
   -e HOME=/tmp \
   -u "$(id -u):$(id -g)" \
   -v "$PWD/e2e/artifacts:/e2e/artifacts" \
-  catraca-e2e npx playwright test "$@"
+  "$IMAGE" npx playwright test "$@"
