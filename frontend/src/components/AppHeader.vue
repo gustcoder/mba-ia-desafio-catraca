@@ -6,8 +6,10 @@ const session = useSessionStore()
 const router = useRouter()
 
 async function logout() {
-  await session.logout()
+  // Sai da página atual antes de limpar a sessão: assim ela não chega a renderizar a versão de visitante
+  // (ex.: "Entrar para comprar" no detalhe do evento) durante a navegação.
   await router.push({ name: 'storefront' })
+  await session.logout()
 }
 </script>
 
