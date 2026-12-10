@@ -90,3 +90,12 @@ class MyTicketOut(CamelModel):
     event_name: str
     starts_at: str
     price_cents: int
+
+
+# --- API de parceiros (contrato fixo) --------------------------------------------------------
+class PartnerEventOut(CamelModel):
+    id: str
+    name: str
+    starts_at: str
+    price_cents: int
+    available_seats: int
