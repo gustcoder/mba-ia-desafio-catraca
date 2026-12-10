@@ -65,9 +65,9 @@
       "id": "F07",
       "name": "Operação do evento (check-in e painel)",
       "wave": "W6",
-      "status": "in_progress",
+      "status": "done",
       "dir": "context/intent/features/F07-operacao-evento",
-      "latestEvaluation": null
+      "latestEvaluation": "context/intent/features/F07-operacao-evento/evaluations/2026-12-10_8f8f541.md"
     }
   ]
 }
