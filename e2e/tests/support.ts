@@ -49,3 +49,30 @@ export async function createEvent(
   await expect(page).toHaveURL(/\/organizador\/eventos\/evt_/)
   return page.url().split('/').pop() as string
 }
+
+export async function publishEvent(page: Page, id: string) {
+  await page.goto(`/organizador/eventos/${id}`)
+  await page.getByTestId('publish').click()
+  await expect(page.getByTestId('event-status')).toHaveText('publicado')
+}
+
+export async function signupParticipant(page: Page, name = 'Pessoa Compradora'): Promise<string> {
+  const email = `${unique('c').replace(' ', '')}@example.com`
+  await page.goto('/cadastro')
+  await page.getByPlaceholder('Nome').fill(name)
+  await page.getByPlaceholder('E-mail').fill(email)
+  await page.getByPlaceholder('Senha').fill('segredo1')
+  await page.getByRole('button', { name: 'Criar' }).click()
+  await expect(page.getByTestId('current-user')).toHaveText(name)
+  return email
+}
+
+export async function buyOnStorefront(page: Page, eventId: string, card = '4000000000000001') {
+  await page.goto(`/eventos/${eventId}`)
+  await page.locator('input[name=cardNumber]').fill(card)
+  await page.getByRole('button', { name: 'Comprar' }).click()
+}
+
+export function storefrontCard(page: Page, eventId: string) {
+  return page.locator(`[data-event-id="${eventId}"]`)
+}
