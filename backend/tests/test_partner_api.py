@@ -1,6 +1,7 @@
 """F05: API de parceiros (contrato fixo em /api/partner)."""
 
 import re
+import threading
 from collections.abc import Iterator
 
 import pytest
@@ -249,3 +250,30 @@ def test_get_storefront_ticket(org_a: TestClient, participant: TestClient, partn
 def test_unknown_ticket_is_404(partner: TestClient) -> None:
     r = partner.get("/api/partner/tickets/tkt_naoexiste")
     assert (r.status_code, r.json()) == (404, {"error": "ticket_not_found"})
+
+
+# --- concorrência (R07) ----------------------------------------------------------------------
+@pytest.mark.parametrize("round_", range(2))
+def test_concurrent_api_purchases_never_oversell(org_a: TestClient, round_: int) -> None:
+    """30 compras simultâneas pela API, cada uma com seu TestClient, em lotação 5 → 5×202 e 25×409."""
+    ev = published_event(org_a, capacity=5, name=f"Rajada API {round_}")
+    barrier = threading.Barrier(30)
+    statuses: list[int] = []
+    lock = threading.Lock()
+
+    def attempt(i: int) -> None:
+        with TestClient(app, headers=key_headers()) as c:
+            barrier.wait()
+            r = partner_buy(c, ev["id"], {"buyerEmail": f"carga{i}@example.com", "cardNumber": CARD_OK})
+        with lock:
+            statuses.append(r.status_code)
+
+    threads = [threading.Thread(target=attempt, args=(i,)) for i in range(30)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(timeout=60)
+    assert sorted(statuses) == [202] * 5 + [409] * 25
+    assert count_tickets(ev["id"]) == 5
+    with TestClient(app, headers=key_headers()) as c:
+        assert available(c, ev["id"]) == 0
