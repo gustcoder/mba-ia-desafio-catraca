@@ -7,8 +7,10 @@ from app.clock import utcnow
 from app.errors import Conflict, InvalidRequest, NotFound
 from app.ids import new_id
 from app.models.event import EVENT_CANCELLED, EVENT_DRAFT, EVENT_PUBLISHED, Event
+from app.models.ticket import TICKET_CANCELLED, TICKET_CONFIRMED, TICKET_PENDING, TICKET_REFUNDED
 from app.models.user import User
 from app.repositories.event_repository import EventRepository
+from app.repositories.ticket_repository import TicketRepository
 from app.services.seat_rules import available_seats
 
 
@@ -40,6 +42,7 @@ class EventService:
     def __init__(self, db: Session) -> None:
         self.db = db
         self.events = EventRepository(db)
+        self.tickets = TicketRepository(db)
 
     # --- organizador -------------------------------------------------------------------------
     def create(
@@ -98,6 +101,25 @@ class EventService:
         event.published_at = utcnow()
         self.db.commit()
         return EventView(event, self.events.occupied_seats(event.id))
+
+    def cancel(self, organizer: User, event_id: str) -> EventView:
+        """R11: irreversível e imediato; ingressos mudam na mesma transação que o evento."""
+        self._owned(organizer, event_id)
+        try:
+            event = self.events.lock(event_id)  # serializa com compras em andamento (ADR-0002)
+            if event.status == EVENT_CANCELLED:
+                raise Conflict("event_cancelled")
+            if event.status != EVENT_PUBLISHED:
+                raise Conflict("event_not_published")
+            event.status = EVENT_CANCELLED
+            event.cancelled_at = utcnow()
+            self.tickets.bulk_transition(event.id, TICKET_CONFIRMED, TICKET_REFUNDED)
+            self.tickets.bulk_transition(event.id, TICKET_PENDING, TICKET_CANCELLED)
+            self.db.commit()
+        except Exception:
+            self.db.rollback()
+            raise
+        return EventView(event, 0)
 
     # --- público -----------------------------------------------------------------------------
     def get_on_sale(self, event_id: str) -> EventView:

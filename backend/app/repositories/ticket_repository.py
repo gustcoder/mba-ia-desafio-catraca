@@ -42,3 +42,13 @@ class TicketRepository:
             .execution_options(synchronize_session=False)
         )
         return result.rowcount == 1
+
+    def bulk_transition(self, event_id: str, from_status: str, to_status: str) -> int:
+        """Cancelamento (R11): muda de uma vez todos os ingressos do evento num status."""
+        result = self.db.execute(
+            update(Ticket)
+            .where(Ticket.event_id == event_id, Ticket.status == from_status)
+            .values(status=to_status)
+            .execution_options(synchronize_session=False)
+        )
+        return result.rowcount

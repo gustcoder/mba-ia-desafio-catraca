@@ -63,3 +63,8 @@ def update_event(
 @router.post("/{event_id}/publish", response_model=OrganizerEventOut, response_model_by_alias=True)
 def publish_event(event_id: str, user: User = Depends(require_organizer), db: Session = Depends(get_db)):
     return to_out(EventService(db).publish(user, event_id))
+
+
+@router.post("/{event_id}/cancel", response_model=OrganizerEventOut, response_model_by_alias=True)
+def cancel_event(event_id: str, user: User = Depends(require_organizer), db: Session = Depends(get_db)):
+    return to_out(EventService(db).cancel(user, event_id))
