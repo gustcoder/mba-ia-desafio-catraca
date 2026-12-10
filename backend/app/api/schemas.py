@@ -104,3 +104,11 @@ class PartnerEventOut(CamelModel):
 class PartnerPurchaseIn(CamelModel):
     buyer_email: Email
     card_number: str  # formato (16 dígitos) validado no PurchaseService
+
+
+class PartnerTicketOut(CamelModel):
+    ticket_id: str
+    code: str
+    event_id: str
+    status: str
+    checked_in: bool

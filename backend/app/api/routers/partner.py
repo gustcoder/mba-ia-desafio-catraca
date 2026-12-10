@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Header, Request, status
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
-from app.api.schemas import PartnerEventOut, PartnerPurchaseIn, PurchaseOut
+from app.api.schemas import PartnerEventOut, PartnerPurchaseIn, PartnerTicketOut, PurchaseOut
 from app.config import get_settings
 from app.db import get_db
 from app.errors import InvalidRequest, Unauthorized
@@ -57,3 +57,11 @@ def purchase(
 ):
     t = PartnerService(db).purchase(event_id, body.buyer_email, body.card_number).ticket
     return PurchaseOut(ticket_id=t.id, code=t.code, status=t.status)
+
+
+@router.get("/tickets/{ticket_id}", response_model=PartnerTicketOut, response_model_by_alias=True)
+def get_ticket(ticket_id: str, db: Session = Depends(get_db)):
+    t = PartnerService(db).get_ticket(ticket_id)
+    return PartnerTicketOut(
+        ticket_id=t.id, code=t.code, event_id=t.event_id, status=t.status, checked_in=t.checked_in
+    )

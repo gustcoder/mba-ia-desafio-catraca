@@ -79,6 +79,15 @@ def test_purchase_checks_key_before_anything(org_a: TestClient, anon: TestClient
     assert count_tickets(ev["id"]) == 0
 
 
+@pytest.mark.parametrize("headers", BAD_KEYS)
+def test_tickets_require_valid_key(org_a: TestClient, partner: TestClient, anon: TestClient, headers) -> None:
+    ev = published_event(org_a)
+    ticket_id = partner_buy(partner, ev["id"]).json()["ticketId"]
+    for tid in [ticket_id, "tkt_naoexiste"]:
+        r = anon.get(f"/api/partner/tickets/{tid}", headers=headers)
+        assert (r.status_code, r.json()) == (401, {"error": "unauthorized"})
+
+
 # --- listagem --------------------------------------------------------------------------------
 def test_list_only_published_with_contract_fields(org_a: TestClient, partner: TestClient) -> None:
     draft = create_event(org_a, name="Rascunho")
@@ -201,3 +210,42 @@ def test_shares_seats_with_storefront(
     assert (r.status_code, r.json()) == (409, {"error": "sold_out"})
     r = partner_buy(partner, ev["id"])
     assert (r.status_code, r.json()) == (409, {"error": "sold_out"})
+
+
+# --- consulta de ingresso --------------------------------------------------------------------
+TICKET_FIELDS = {"ticketId", "code", "eventId", "status", "checkedIn"}
+
+
+def test_get_partner_ticket(org_a: TestClient, partner: TestClient) -> None:
+    ev = published_event(org_a)
+    bought = partner_buy(partner, ev["id"]).json()
+    r = partner.get(f"/api/partner/tickets/{bought['ticketId']}")
+    assert r.status_code == 200
+    assert r.json() == {
+        "ticketId": bought["ticketId"],
+        "code": bought["code"],
+        "eventId": ev["id"],
+        "status": "pending",
+        "checkedIn": False,
+    }
+    assert set(r.json()) == TICKET_FIELDS
+
+
+def test_get_storefront_ticket(org_a: TestClient, participant: TestClient, partner: TestClient) -> None:
+    ev = published_event(org_a)
+    bought = participant.post(f"/api/events/{ev['id']}/purchases", json={"cardNumber": CARD_OK}).json()
+    r = partner.get(f"/api/partner/tickets/{bought['ticketId']}")
+    assert r.status_code == 200
+    body = r.json()
+    assert set(body) == TICKET_FIELDS
+    assert (body["code"], body["eventId"], body["status"], body["checkedIn"]) == (
+        bought["code"],
+        ev["id"],
+        "pending",
+        False,
+    )
+
+
+def test_unknown_ticket_is_404(partner: TestClient) -> None:
+    r = partner.get("/api/partner/tickets/tkt_naoexiste")
+    assert (r.status_code, r.json()) == (404, {"error": "ticket_not_found"})
