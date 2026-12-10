@@ -112,3 +112,19 @@ test('F03: lotação abaixo das vagas ocupadas pela vitrine é rejeitada na pág
   await org.getByRole('button', { name: 'Salvar' }).click()
   await expect(org.getByText('Alterações salvas.')).toBeVisible()
 })
+
+test('F03: campo do cartão aceita no máximo 16 dígitos, agrupados de 4 em 4', async ({ browser }) => {
+  const org = await browser.newPage()
+  await login(org, ORG_A)
+  const id = await createEvent(org, { name: unique('Mascara'), capacity: 5, price: '10,00' })
+  await publishEvent(org, id)
+
+  const page = await browser.newPage()
+  await signupParticipant(page)
+  await page.goto(`/eventos/${id}`)
+  const input = page.locator('input[name=cardNumber]')
+  await input.pressSequentially('4000a000000000001999')
+  await expect(input).toHaveValue('4000 0000 0000 0001')
+  await page.getByRole('button', { name: 'Comprar' }).click()
+  await expect(page).toHaveURL(/\/meus-ingressos/)
+})

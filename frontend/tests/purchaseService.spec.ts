@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { ApiError } from '@/http/client'
 import {
   isSoldOut,
+  formatCardInput,
   isValidCard,
   normalizeCard,
   purchaseErrorMessage,
@@ -36,5 +37,15 @@ describe('ticketStatus', () => {
       'cancelado',
       'estornado',
     ])
+  })
+
+  it('máscara do cartão: só dígitos, no máximo 16, em grupos de 4', () => {
+    expect(formatCardInput('4000000000000001')).toBe('4000 0000 0000 0001')
+    expect(formatCardInput('4000 0000 0000 0001 234')).toBe('4000 0000 0000 0001')
+    expect(formatCardInput('4000-0000-0000-0001')).toBe('4000 0000 0000 0001')
+    expect(formatCardInput('40a00')).toBe('4000')
+    expect(formatCardInput('40000')).toBe('4000 0')
+    expect(formatCardInput('')).toBe('')
+    expect(isValidCard(formatCardInput('4111111111114567999'))).toBe(true)
   })
 })

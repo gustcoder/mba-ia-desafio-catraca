@@ -5,6 +5,7 @@ import type { PublicEvent } from '@/repositories/storefrontRepository'
 import { formatBRL, formatDateTime } from '@/services/format'
 import {
   isSoldOut,
+  formatCardInput,
   isValidCard,
   purchaseErrorMessage,
   purchaseService,
@@ -31,6 +32,12 @@ onMounted(async () => {
     unavailable.value = true
   }
 })
+
+function onCardInput(e: Event) {
+  const input = e.target as HTMLInputElement
+  card.value = formatCardInput(input.value)
+  input.value = card.value // mesmo valor de antes (ex.: 17º dígito) não re-renderiza; força a máscara
+}
 
 async function buy() {
   error.value = ''
@@ -78,13 +85,14 @@ async function buy() {
       <p v-else-if="role === 'organizer'" class="muted">Organizadores não compram pela vitrine.</p>
       <form v-else class="form" data-testid="purchase-form" @submit.prevent="buy">
         <input
-          v-model="card"
+          :value="card"
           name="cardNumber"
           inputmode="numeric"
           autocomplete="cc-number"
           placeholder="Número do cartão (16 dígitos)"
           maxlength="19"
           required
+          @input="onCardInput"
         />
         <button type="submit" :disabled="busy">Comprar</button>
       </form>
