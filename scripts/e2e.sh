@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-if ! curl -fsS -m 3 http://localhost:8080/api/health >/dev/null 2>&1; then
+if ! curl -fsS -m 3 "http://localhost:${CATRACA_PORT:-8080}/api/health" >/dev/null 2>&1; then
   echo "A stack não está no ar. Rode 'npm run up' antes de 'npm run e2e'." >&2
   exit 1
 fi

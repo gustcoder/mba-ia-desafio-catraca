@@ -14,6 +14,13 @@ Catraca: venda de ingressos para eventos pequenos. Monorepo com API FastAPI (`ba
 | Logs | `npm run logs` | |
 
 Endereços: produto e API em `http://localhost:8080` (API em `/api`, parceiros em `/api/partner`).
+
+Para rodar duas cópias ao mesmo tempo (ex.: worktrees da wave paralela), isole com variáveis de ambiente; o padrão continua `catraca` / 8080 / `catraca-gates`:
+
+```bash
+export COMPOSE_PROJECT_NAME=catraca-f04 CATRACA_PORT=8081 GATES_PROJECT=catraca-gates-f04
+npm run up && npm run gates && npm run e2e
+```
 Seed: `org.a@catraca.test`, `org.b@catraca.test` (organizadores), `participante@catraca.test` (participante), senha `catraca123`. Chave de parceiro: `catraca-partner-dev-key`.
 
 ## Mapa dos artefatos

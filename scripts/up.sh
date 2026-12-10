@@ -7,6 +7,7 @@ docker compose up -d --build --wait --remove-orphans
 
 echo
 echo "Catraca no ar:"
-echo "  WEB (produto)        http://localhost:8080"
-echo "  API (parceiros)      http://localhost:8080/api/partner"
+PORT=${CATRACA_PORT:-8080}
+echo "  WEB (produto)        http://localhost:$PORT"
+echo "  API (parceiros)      http://localhost:$PORT/api/partner"
 echo "  Derrubar:            npm run down"

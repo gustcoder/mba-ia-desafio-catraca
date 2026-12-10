@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-PROJECT=catraca-gates
+PROJECT=${GATES_PROJECT:-catraca-gates}
 COMPOSE=(docker compose -p "$PROJECT" -f docker-compose.gates.yml)
 
 cleanup() { "${COMPOSE[@]}" down --remove-orphans --volumes >/dev/null 2>&1 || true; }
