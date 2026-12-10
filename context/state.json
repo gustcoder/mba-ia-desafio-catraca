@@ -37,26 +37,28 @@
       "id": "F04",
       "name": "Gateway simulado e worker",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "dir": "context/intent/features/F04-gateway-worker",
-      "latestEvaluation": null,
-      "branch": "feat/F04-gateway-worker"
+      "latestEvaluation": "context/intent/features/F04-gateway-worker/evaluations/2026-12-10_1bbe863.md",
+      "branch": "feat/F04-gateway-worker",
+      "pr": "https://github.com/gustcoder/mba-ia-desafio-catraca/pull/1"
     },
     {
       "id": "F05",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "dir": "context/intent/features/F05-api-parceiros",
-      "latestEvaluation": null,
-      "branch": "feat/F05-api-parceiros"
+      "latestEvaluation": "context/intent/features/F05-api-parceiros/evaluations/2026-12-10_dfe32d7.md",
+      "branch": "feat/F05-api-parceiros",
+      "pr": "https://github.com/gustcoder/mba-ia-desafio-catraca/pull/2"
     },
     {
       "id": "F06",
       "name": "Cancelamento",
       "wave": "W5",
-      "status": "pending",
-      "dir": null,
+      "status": "in_progress",
+      "dir": "context/intent/features/F06-cancelamento",
       "latestEvaluation": null
     },
     {
@@ -64,7 +66,7 @@
       "name": "Operação do evento (check-in e painel)",
       "wave": "W6",
       "status": "pending",
-      "dir": null,
+      "dir": "context/intent/features/F07-operacao-evento",
       "latestEvaluation": null
     }
   ]
