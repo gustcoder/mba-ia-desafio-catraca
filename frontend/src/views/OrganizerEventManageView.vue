@@ -62,6 +62,12 @@ async function save() {
 
 const publish = () => run(() => organizerEventsService.publish(eventId.value), 'Evento publicado.')
 
+const confirmingCancel = ref(false)
+async function cancelEvent() {
+  await run(() => organizerEventsService.cancel(eventId.value), 'Evento cancelado.')
+  confirmingCancel.value = false
+}
+
 onMounted(load)
 </script>
 
@@ -87,6 +93,25 @@ onMounted(load)
 
     <div v-if="event.status === 'draft'" class="row">
       <button type="button" class="small" :disabled="busy" data-testid="publish" @click="publish">Publicar</button>
+    </div>
+
+    <div v-if="event.status === 'published'" class="row" data-testid="cancel-area">
+      <button
+        v-if="!confirmingCancel"
+        type="button"
+        class="small danger"
+        data-testid="cancel"
+        @click="confirmingCancel = true"
+      >
+        Cancelar evento
+      </button>
+      <template v-else>
+        <p class="alert">O cancelamento é irreversível: confirmados serão estornados e pendentes cancelados.</p>
+        <button type="button" class="small danger" :disabled="busy" data-testid="confirm-cancel" @click="cancelEvent">
+          Confirmar cancelamento
+        </button>
+        <button type="button" class="small secondary" @click="confirmingCancel = false">Voltar</button>
+      </template>
     </div>
 
     <h2>Dados do evento</h2>

@@ -6,6 +6,7 @@ const MESSAGES: Record<string, string> = {
   capacity_below_occupied: 'A lotação não pode ficar menor que as vagas já ocupadas.',
   event_cancelled: 'Evento cancelado não pode ser alterado.',
   already_published: 'O evento já está publicado.',
+  event_not_published: 'Só eventos publicados podem ser cancelados.',
   event_not_found: 'Evento não encontrado.',
   invalid_request: 'Confira os campos do evento.',
 }
@@ -31,4 +32,5 @@ export const organizerEventsService = {
   create: (payload: EventPayload) => organizerEventsRepository.create(payload),
   update: (id: string, payload: EventPayload) => organizerEventsRepository.update(id, payload),
   publish: (id: string) => organizerEventsRepository.publish(id),
+  cancel: (id: string) => organizerEventsRepository.cancel(id),
 }

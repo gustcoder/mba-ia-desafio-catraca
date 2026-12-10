@@ -31,4 +31,5 @@ export const organizerEventsRepository = {
   update: (id: string, payload: Partial<EventPayload>) =>
     http.patch<OrganizerEvent>(`${base}/${encodeURIComponent(id)}`, payload),
   publish: (id: string) => http.post<OrganizerEvent>(`${base}/${encodeURIComponent(id)}/publish`),
+  cancel: (id: string) => http.post<OrganizerEvent>(`${base}/${encodeURIComponent(id)}/cancel`),
 }
