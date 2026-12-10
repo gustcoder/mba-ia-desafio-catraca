@@ -1,9 +1,12 @@
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from app.models.charge import Charge
 from app.models.event import Event
-from app.models.ticket import Ticket
+from app.models.ticket import TICKET_PENDING, Ticket
+from app.repositories.charge_repository import ChargeRepository
+
+# ChargeRepository mudou para charge_repository (F04); reexportado para os imports existentes.
+__all__ = ["ChargeRepository", "TicketRepository"]
 
 
 class TicketRepository:
@@ -30,15 +33,12 @@ class TicketRepository:
         ).all()
         return [(t, e) for t, e in rows]
 
-
-class ChargeRepository:
-    def __init__(self, db: Session) -> None:
-        self.db = db
-
-    def add(self, charge: Charge) -> Charge:
-        self.db.add(charge)
-        self.db.flush()
-        return charge
-
-    def get_by_ticket(self, ticket_id: str) -> Charge | None:
-        return self.db.scalar(select(Charge).where(Charge.ticket_id == ticket_id))
+    def transition_if_pending(self, ticket_id: str, status: str) -> bool:
+        """Resposta do gateway: só muda o ingresso se ele ainda estiver pendente (ADR-0003, R11)."""
+        result = self.db.execute(
+            update(Ticket)
+            .where(Ticket.id == ticket_id, Ticket.status == TICKET_PENDING)
+            .values(status=status)
+            .execution_options(synchronize_session=False)
+        )
+        return result.rowcount == 1

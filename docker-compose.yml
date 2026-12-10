@@ -37,6 +37,23 @@ services:
       retries: 40
       start_period: 5s
 
+  worker:
+    build:
+      context: ./backend
+      target: runtime
+    command: ["worker"]
+    environment: *backend-env
+    depends_on:
+      api:
+        condition: service_healthy
+    # Heartbeat: o laço grava /tmp/worker-heartbeat a cada volta; saudável se tiver menos de 10 s.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.path.getmtime('/tmp/worker-heartbeat') >= 10)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
   web:
     build:
       context: ./frontend
