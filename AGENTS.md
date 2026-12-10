@@ -32,6 +32,7 @@ Seed: `org.a@catraca.test`, `org.b@catraca.test` (organizadores), `participante@
 | Spec, plano e contrato de cada feature | `context/intent/features/FNN-*/{spec,plan,contract}.md` |
 | Relatórios de avaliação | `context/intent/features/FNN-*/evaluations/` |
 | Instruções do avaliador | `context/intent/evaluator.md` |
+| Fluxo de aceite completo na `main` (passos 1–17, clone limpo) | `context/intent/acceptance/` |
 | Decisões (ADRs) | `context/decisions/` |
 | Estado do projeto | `context/state.json` |
 | Anotações de referência (SDD, harness) | `context/docs/` |
