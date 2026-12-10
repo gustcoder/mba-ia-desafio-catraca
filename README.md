@@ -111,3 +111,11 @@ A pasta `context/docs` guarda anotações feitas durante o MBA (fundamentos de S
 O código, os testes e boa parte da documentação foram produzidos por agentes de IA (Claude Code). O meu trabalho foi de orquestração: definir o produto e as decisões em aberto, conduzir as etapas, acompanhar as implementações e revisar cada entrega antes de ela seguir para o repositório.
 
 A base para isso veio das anotações que fiz como aluno ao longo das disciplinas do MBA, reunidas em [`context/docs`](context/docs). São resumos próprios sobre SDD, harness engineering e prompt engineering, escritos durante as aulas e não gerados pelos agentes, que serviram de referência para montar as specs, o harness e as regras de avaliação deste projeto.
+
+## Testes e Evidências
+Além dos scripts para automatizados, fiz o processo de logar como Organizador/Participante em diferentes sessões e foram realizados testes manuais/regressão para validar o fluxo de ponta a ponta.
+<img width="1899" height="978" alt="image" src="https://github.com/user-attachments/assets/4f63bdee-0243-4c40-ae90-4da2dc4b271d" />
+<img width="1903" height="464" alt="image" src="https://github.com/user-attachments/assets/b740966a-8a75-4057-ae62-e35471041cf9" />
+<img width="1900" height="579" alt="image" src="https://github.com/user-attachments/assets/668c566f-49b8-4415-94fc-b2a4b750bb1f" />
+
+
