@@ -1,12 +1,24 @@
-from sqlalchemy import select, update
+from dataclasses import dataclass
+
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
+from app.clock import utcnow
 from app.models.event import Event
-from app.models.ticket import TICKET_PENDING, Ticket
+from app.models.ticket import TICKET_CONFIRMED, TICKET_PENDING, TICKET_REFUNDED, Ticket
 from app.repositories.charge_repository import ChargeRepository
 
 # ChargeRepository mudou para charge_repository (F04); reexportado para os imports existentes.
-__all__ = ["ChargeRepository", "TicketRepository"]
+__all__ = ["ChargeRepository", "DashboardCounts", "TicketRepository"]
+
+
+@dataclass(frozen=True)
+class DashboardCounts:
+    confirmed: int
+    pending: int
+    check_ins: int
+    revenue_cents: int
+    refunded: int
 
 
 class TicketRepository:
@@ -52,3 +64,27 @@ class TicketRepository:
             .execution_options(synchronize_session=False)
         )
         return result.rowcount
+
+    def check_in_if_eligible(self, ticket_id: str) -> bool:
+        """Check-in atômico (R10): só confirmado e ainda não usado; duas portas ao mesmo tempo → uma vence."""
+        result = self.db.execute(
+            update(Ticket)
+            .where(Ticket.id == ticket_id, Ticket.status == TICKET_CONFIRMED, Ticket.checked_in.is_(False))
+            .values(checked_in=True, checked_in_at=utcnow())
+            .execution_options(synchronize_session=False)
+        )
+        return result.rowcount == 1
+
+    def dashboard_counts(self, event_id: str) -> DashboardCounts:
+        """Painel (R12): vitrine + API, numa consulta agregada."""
+        confirmed = Ticket.status == TICKET_CONFIRMED
+        row = self.db.execute(
+            select(
+                func.count().filter(confirmed),
+                func.count().filter(Ticket.status == TICKET_PENDING),
+                func.count().filter(confirmed, Ticket.checked_in.is_(True)),
+                func.coalesce(func.sum(Ticket.price_cents).filter(confirmed), 0),
+                func.count().filter(Ticket.status == TICKET_REFUNDED),
+            ).where(Ticket.event_id == event_id)
+        ).one()
+        return DashboardCounts(*[int(v) for v in row])

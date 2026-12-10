@@ -112,3 +112,22 @@ class PartnerTicketOut(CamelModel):
     event_id: str
     status: str
     checked_in: bool
+
+
+# --- operação do evento ------------------------------------------------------------------------
+class CheckinIn(CamelModel):
+    code: str = Field(max_length=64)
+
+
+class CheckinOut(CamelModel):
+    result: str
+    message: str
+
+
+class DashboardOut(CamelModel):
+    confirmed: int
+    pending: int
+    check_ins: int
+    available_seats: int
+    revenue_cents: int
+    refunded: int

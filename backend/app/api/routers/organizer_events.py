@@ -2,10 +2,18 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import require_organizer
-from app.api.schemas import EventCreateIn, EventUpdateIn, OrganizerEventOut
+from app.api.schemas import (
+    CheckinIn,
+    CheckinOut,
+    DashboardOut,
+    EventCreateIn,
+    EventUpdateIn,
+    OrganizerEventOut,
+)
 from app.db import get_db
 from app.models.user import User
 from app.services.event_service import EventChanges, EventService, EventView
+from app.services.operations_service import OperationsService
 from app.timefmt import to_local_iso
 
 router = APIRouter(prefix="/api/organizer/events", tags=["organizer"])
@@ -68,3 +76,24 @@ def publish_event(event_id: str, user: User = Depends(require_organizer), db: Se
 @router.post("/{event_id}/cancel", response_model=OrganizerEventOut, response_model_by_alias=True)
 def cancel_event(event_id: str, user: User = Depends(require_organizer), db: Session = Depends(get_db)):
     return to_out(EventService(db).cancel(user, event_id))
+
+
+@router.post("/{event_id}/checkin", response_model=CheckinOut, response_model_by_alias=True)
+def check_in(
+    event_id: str, body: CheckinIn, user: User = Depends(require_organizer), db: Session = Depends(get_db)
+):
+    result = OperationsService(db).check_in(user, event_id, body.code)
+    return CheckinOut(result=result.result, message=result.message)
+
+
+@router.get("/{event_id}/dashboard", response_model=DashboardOut, response_model_by_alias=True)
+def dashboard(event_id: str, user: User = Depends(require_organizer), db: Session = Depends(get_db)):
+    d = OperationsService(db).dashboard(user, event_id)
+    return DashboardOut(
+        confirmed=d.confirmed,
+        pending=d.pending,
+        check_ins=d.check_ins,
+        available_seats=d.available_seats,
+        revenue_cents=d.revenue_cents,
+        refunded=d.refunded,
+    )
