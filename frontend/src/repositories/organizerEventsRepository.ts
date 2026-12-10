@@ -22,6 +22,20 @@ export interface EventPayload {
   priceCents: number
 }
 
+export interface CheckinResponse {
+  result: 'invalid' | 'event_cancelled' | 'not_confirmed' | 'already_used' | 'admitted'
+  message: string
+}
+
+export interface Dashboard {
+  confirmed: number
+  pending: number
+  checkIns: number
+  availableSeats: number
+  revenueCents: number
+  refunded: number
+}
+
 const base = '/api/organizer/events'
 
 export const organizerEventsRepository = {
@@ -32,4 +46,7 @@ export const organizerEventsRepository = {
     http.patch<OrganizerEvent>(`${base}/${encodeURIComponent(id)}`, payload),
   publish: (id: string) => http.post<OrganizerEvent>(`${base}/${encodeURIComponent(id)}/publish`),
   cancel: (id: string) => http.post<OrganizerEvent>(`${base}/${encodeURIComponent(id)}/cancel`),
+  checkIn: (id: string, code: string) =>
+    http.post<CheckinResponse>(`${base}/${encodeURIComponent(id)}/checkin`, { code }),
+  dashboard: (id: string) => http.get<Dashboard>(`${base}/${encodeURIComponent(id)}/dashboard`),
 }

@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import CheckinForm from '@/components/CheckinForm.vue'
+import DashboardPanel from '@/components/DashboardPanel.vue'
 import EventForm from '@/components/EventForm.vue'
-import type { OrganizerEvent } from '@/repositories/organizerEventsRepository'
+import type { Dashboard, OrganizerEvent } from '@/repositories/organizerEventsRepository'
 import { emptyForm, formFromEvent, toPayload } from '@/services/eventFormService'
 import { formatBRL, formatDateTime } from '@/services/format'
+import { operationsService } from '@/services/operationsService'
 import {
   eventErrorMessage,
   isNotFound,
@@ -22,6 +25,11 @@ const notice = ref('')
 const busy = ref(false)
 
 const isCancelled = computed(() => event.value?.status === 'cancelled')
+const dashboard = ref<Dashboard | null>(null)
+
+async function loadDashboard() {
+  dashboard.value = await operationsService.dashboard(eventId.value).catch(() => null)
+}
 
 function apply(updated: OrganizerEvent) {
   event.value = updated
@@ -31,6 +39,7 @@ function apply(updated: OrganizerEvent) {
 async function load() {
   try {
     apply(await organizerEventsService.get(eventId.value))
+    await loadDashboard()
   } catch (e) {
     if (isNotFound(e)) notFound.value = true
     else error.value = eventErrorMessage(e)
@@ -44,6 +53,7 @@ async function run(action: () => Promise<OrganizerEvent>, success: string) {
   try {
     apply(await action())
     notice.value = success
+    await loadDashboard()
   } catch (e) {
     error.value = eventErrorMessage(e)
   } finally {
@@ -113,6 +123,10 @@ onMounted(load)
         <button type="button" class="small secondary" @click="confirmingCancel = false">Voltar</button>
       </template>
     </div>
+
+    <DashboardPanel v-if="dashboard" :dashboard="dashboard" @refresh="loadDashboard" />
+
+    <CheckinForm :event-id="event.id" @checked="loadDashboard" />
 
     <h2>Dados do evento</h2>
     <p v-if="isCancelled" class="muted" data-testid="edit-locked">Evento cancelado: não pode ser editado nem republicado.</p>
