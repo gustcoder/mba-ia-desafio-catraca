@@ -113,7 +113,7 @@ O código, os testes e boa parte da documentação foram produzidos por agentes 
 A base para isso veio das anotações que fiz como aluno ao longo das disciplinas do MBA, reunidas em [`context/docs`](context/docs). São resumos próprios sobre SDD, harness engineering e prompt engineering, escritos durante as aulas e não gerados pelos agentes, que serviram de referência para montar as specs, o harness e as regras de avaliação deste projeto.
 
 ## Testes e Evidências
-Além dos scripts para automatizados, fiz o processo de logar como Organizador/Participante em diferentes sessões e foram realizados testes manuais/regressão para validar o fluxo de ponta a ponta.
+Além dos scripts automatizados, fiz o processo de logar como Organizador/Participante em diferentes sessões e foram realizados testes manuais/regressão para validar o fluxo de ponta a ponta.
 
 P.S. Qualquer semelhança no design é mera coincidência 😄
 
