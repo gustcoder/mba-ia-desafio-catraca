@@ -12,7 +12,10 @@ O projeto foi construído em modo agente, feature por feature, com especificaç�
 
 ## Como rodar
 
-**Pré-requisitos:** Docker com Compose v2, Git e Node.js LTS (o `npm` só dispara os scripts; tudo o mais roda em containers). Os scripts usam `bash`; a rajada de compras usa também `curl` e `xargs`.
+**Pré-requisitos:** 
+- Docker com Compose v2
+- Git
+- Node.js LTS (o `npm` só dispara os scripts; tudo o mais roda em containers). Os scripts usam `bash`; a rajada de compras usa também `curl` e `xargs`.
 
 ```bash
 git clone https://github.com/gustcoder/mba-ia-desafio-catraca.git
