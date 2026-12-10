@@ -73,9 +73,10 @@
       "id": "F08",
       "name": "Histórico da compra em Meus ingressos",
       "wave": "pós-entrega",
-      "status": "in_progress",
+      "status": "done",
       "dir": "context/intent/features/F08-historico-compra",
-      "branch": "feat/F08-historico-compra"
+      "branch": "feat/F08-historico-compra",
+      "latestEvaluation": "context/intent/features/F08-historico-compra/evaluations/2026-12-10_46d5126.md"
     }
   ]
 }
