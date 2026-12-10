@@ -8,6 +8,14 @@ export function normalizeCard(input: string): string {
   return input.replace(/[\s-]/g, '')
 }
 
+export const CARD_DIGITS = 16
+
+/** Máscara do campo: só dígitos, no máximo 16, agrupados de 4 em 4 ("4000 0000 0000 0001"). */
+export function formatCardInput(input: string): string {
+  const digits = input.replace(/\D/g, '').slice(0, CARD_DIGITS)
+  return digits.replace(/(\d{4})(?=\d)/g, '$1 ')
+}
+
 export function isValidCard(input: string): boolean {
   return /^\d{16}$/.test(normalizeCard(input))
 }
