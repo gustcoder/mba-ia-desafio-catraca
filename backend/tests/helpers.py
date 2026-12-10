@@ -40,6 +40,9 @@ def insert_ticket(event_id: str, status: str, ticket_id: str | None = None) -> N
     tid = ticket_id or f"tkt_{secrets.token_hex(6)}"
     with engine.begin() as conn:
         conn.execute(
-            text("insert into tickets (id, event_id, status, created_at) values (:id, :e, :s, now())"),
-            {"id": tid, "e": event_id, "s": status},
+            text(
+                "insert into tickets (id, event_id, status, created_at, code, price_cents, buyer_email,"
+                " channel) values (:id, :e, :s, now(), :code, 1000, 'seed@example.com', 'partner')"
+            ),
+            {"id": tid, "e": event_id, "s": status, "code": secrets.token_hex(4).upper()},
         )

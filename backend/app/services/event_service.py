@@ -100,6 +100,12 @@ class EventService:
         return EventView(event, self.events.occupied_seats(event.id))
 
     # --- público -----------------------------------------------------------------------------
+    def get_on_sale(self, event_id: str) -> EventView:
+        event = self.events.get(event_id)
+        if event is None or event.status != EVENT_PUBLISHED:
+            raise NotFound("event_not_available")
+        return EventView(event, self.events.occupied_seats(event.id))
+
     def list_on_sale(self) -> list[EventView]:
         """R02: só publicados e não cancelados."""
         return [EventView(e, o) for e, o in self.events.list_on_sale_with_occupied()]

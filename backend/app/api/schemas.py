@@ -68,3 +68,25 @@ class PublicEventOut(CamelModel):
     venue: str
     price_cents: int
     available_seats: int
+
+
+# --- compra ----------------------------------------------------------------------------------
+class StorefrontPurchaseIn(CamelModel):
+    card_number: str = Field(max_length=32)
+
+
+class PurchaseOut(CamelModel):
+    ticket_id: str
+    code: str
+    status: str
+
+
+class MyTicketOut(CamelModel):
+    ticket_id: str
+    code: str
+    status: str
+    checked_in: bool
+    event_id: str
+    event_name: str
+    starts_at: str
+    price_cents: int

@@ -125,7 +125,8 @@ def test_capacity_edit_waits_for_event_lock(org_a: TestClient) -> None:
 def insert_ticket_in_session(db, event_id: str) -> None:
     db.execute(
         text(
-            "insert into tickets (id, event_id, status, created_at) values ('tkt_lock', :e, 'pending', now())"
+            "insert into tickets (id, event_id, status, created_at, code, price_cents, buyer_email, channel)"
+            " values ('tkt_lock', :e, 'pending', now(), 'LOCKLOCK', 1000, 'x@example.com', 'partner')"
         ),
         {"e": event_id},
     )
