@@ -29,25 +29,27 @@
       "id": "F03",
       "name": "Vitrine e compra",
       "wave": "W3",
-      "status": "in_progress",
+      "status": "done",
       "dir": "context/intent/features/F03-vitrine-compra",
-      "latestEvaluation": null
+      "latestEvaluation": "context/intent/features/F03-vitrine-compra/evaluations/2026-12-10_3321fce.md"
     },
     {
       "id": "F04",
       "name": "Gateway simulado e worker",
       "wave": "W4",
-      "status": "pending",
-      "dir": null,
-      "latestEvaluation": null
+      "status": "in_progress",
+      "dir": "context/intent/features/F04-gateway-worker",
+      "latestEvaluation": null,
+      "branch": "feat/F04-gateway-worker"
     },
     {
       "id": "F05",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "pending",
-      "dir": null,
-      "latestEvaluation": null
+      "status": "in_progress",
+      "dir": "context/intent/features/F05-api-parceiros",
+      "latestEvaluation": null,
+      "branch": "feat/F05-api-parceiros"
     },
     {
       "id": "F06",
